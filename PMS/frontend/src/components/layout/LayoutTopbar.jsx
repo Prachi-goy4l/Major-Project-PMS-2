@@ -2,6 +2,7 @@ import { Link } from "../../utils/router";
 import LayoutAccount from "./LayoutAccount";
 import LayoutNavigation from "./LayoutNavigation";
 import LayoutSearch from "./LayoutSearch";
+import NotificationBell from "../NotificationBell";
 
 export default function LayoutTopbar({
     links,
@@ -42,6 +43,7 @@ export default function LayoutTopbar({
             <LayoutSearch isOverallDashboard={isOverallDashboard} />
 
             <div className="layout-user">
+                <NotificationBell />
                 <LayoutAccount displayName={displayName} onSignOut={onSignOut} />
             </div>
         </div>

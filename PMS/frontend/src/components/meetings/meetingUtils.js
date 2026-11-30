@@ -1,4 +1,5 @@
 import PMS from "../../utils/pms";
+import axios from "axios";
 
 export const API = "http://localhost:3000";
 export const ENDPOINTS = {
@@ -29,7 +30,7 @@ export function getCurrentUser() {
             const parsed = JSON.parse(value);
             const user = parsed?.user || parsed;
             if (user && (user.id != null || user.email)) return user;
-        } catch (_) {
+        } catch {
             // Try the next supported session storage key.
         }
     }
@@ -76,25 +77,31 @@ export function isProjectMember(member, project) {
 }
 
 export async function apiGet(url) {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Request failed: ${url} (${response.status})`);
-    return response.json();
+    try {
+        const response = await axios.get(url);
+        return response.data;
+    } catch (error) {
+        const status = error.response?.status;
+        throw new Error(`Request failed: ${url}${status ? ` (${status})` : ""}`, { cause: error });
+    }
 }
 
 export async function apiPost(url, data) {
-    const response = await fetch(url, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-    });
-    if (!response.ok) throw new Error(`Could not save data to ${url}`);
-    return response.json();
+    try {
+        const response = await axios.post(url, data);
+        return response.data;
+    } catch {
+        throw new Error(`Could not save data to ${url}`);
+    }
 }
 
 export async function apiPatch(url, data) {
-    const response = await fetch(url, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-    });
-    if (!response.ok) throw new Error(`Could not update ${url}`);
-    return response.json();
+    try {
+        const response = await axios.patch(url, data);
+        return response.data;
+    } catch {
+        throw new Error(`Could not update ${url}`);
+    }
 }
 
 export function meetingDateTime(meeting) {

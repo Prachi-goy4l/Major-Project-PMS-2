@@ -7,6 +7,7 @@ import ProjectsToolbar from "../components/projects/ProjectsToolbar";
 import { EMPTY_FORM } from "../components/projects/projectUtils";
 import "../styles/projects.css";
 import PMS from "../utils/pms";
+import axios from "axios";
 
 const API_URL = "http://localhost:3000/projects";
 const USERS_API_URL = "http://localhost:3000/users";
@@ -132,10 +133,7 @@ export default function Projects() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/${project.id}`, { method: "DELETE" });
-            if (!response.ok) {
-                throw new Error(`Unable to delete project (${response.status})`);
-            }
+            await axios.delete(`${API_URL}/${project.id}`);
 
             setProjects((items) => items.filter((item) => item.id !== project.id));
         } catch (error) {
@@ -170,22 +168,12 @@ export default function Projects() {
 
         try {
             const isEditing = savedEditId !== null;
-            const response = await fetch(
-                isEditing ? `${API_URL}/${encodeURIComponent(savedEditId)}` : API_URL,
-                {
-                    method: isEditing ? "PUT" : "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(project)
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error(`Unable to ${isEditing ? "update" : "add"} project (${response.status})`);
-            }
+            const response = isEditing
+                ? await axios.put(`${API_URL}/${encodeURIComponent(savedEditId)}`, project)
+                : await axios.post(API_URL, project);
 
             if (!isEditing) {
-                const newProject = await response.json();
-                savedEditId = newProject.id;
+                savedEditId = response.data.id;
             }
 
             const savedProjectId = String(savedEditId);
@@ -200,15 +188,12 @@ export default function Projects() {
                         ? Array.from(new Set([...existingIds, savedProjectId]))
                         : existingIds.filter((id) => id !== savedProjectId);
                     if (JSON.stringify(existingIds) !== JSON.stringify(nextIds)) {
-                        const updateResponse = await fetch(
-                            `${USERS_API_URL}/${encodeURIComponent(user.id)}`,
-                            {
-                                method: "PATCH",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ projectIds: nextIds })
-                            }
-                        );
-                        if (!updateResponse.ok) {
+                        try {
+                            await axios.patch(
+                                `${USERS_API_URL}/${encodeURIComponent(user.id)}`,
+                                { projectIds: nextIds }
+                            );
+                        } catch {
                             throw new Error(`Unable to update project access for ${user.email}`);
                         }
                     }
@@ -231,29 +216,24 @@ export default function Projects() {
                         } else {
                             memberIds.delete(savedProjectId);
                         }
-                        const memberResponse = await fetch(
-                            `${TEAM_MEMBERS_API_URL}/${encodeURIComponent(existingMember.id)}`,
-                            {
-                                method: "PATCH",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
+                        try {
+                            await axios.patch(
+                                `${TEAM_MEMBERS_API_URL}/${encodeURIComponent(existingMember.id)}`,
+                                {
                                     userId: String(user.id),
                                     projectIds: Array.from(memberIds),
                                     projectId: memberIds.has(savedProjectId)
                                         ? savedProjectId
                                         : Array.from(memberIds)[0] || ""
-                                })
-                            }
-                        );
-                        if (!memberResponse.ok) {
+                                }
+                            );
+                        } catch {
                             throw new Error(`Unable to update team membership for ${user.email}`);
                         }
                         existingMember.projectIds = Array.from(memberIds);
                     } else if (selectedEmployeeIds.has(String(user.id))) {
-                        const memberResponse = await fetch(TEAM_MEMBERS_API_URL, {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
+                        try {
+                            await axios.post(TEAM_MEMBERS_API_URL, {
                                 userId: String(user.id),
                                 name: user.name || user.email,
                                 email: user.email || "",
@@ -263,9 +243,8 @@ export default function Projects() {
                                 project: project.projectName,
                                 projectId: savedProjectId,
                                 projectIds: [savedProjectId]
-                            })
-                        });
-                        if (!memberResponse.ok) {
+                            });
+                        } catch {
                             throw new Error(`Unable to add ${user.email} to the project team`);
                         }
                     }

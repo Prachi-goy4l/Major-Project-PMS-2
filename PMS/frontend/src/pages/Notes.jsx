@@ -8,6 +8,7 @@ import NotesGrid from "../components/notes/NotesGrid";
 import NotesEmptyState from "../components/notes/NotesEmptyState";
 import NoteModal from "../components/notes/NoteModal";
 import { normalize } from "../components/notes/notesUtils";
+import axios from "axios";
 
 const API_URL = "http://localhost:3000";
 const NOTES_URL = `${API_URL}/notes`;
@@ -38,22 +39,16 @@ function isManagerUser(user) {
 }
 
 async function fetchJSON(url, options = {}) {
-    const response = await fetch(url, {
-        ...options,
+    const response = await axios.request({
+        url,
+        method: options.method || "GET",
+        data: options.body,
         headers: {
             ...(options.body ? { "Content-Type": "application/json" } : {}),
             ...(options.headers || {})
         }
     });
-
-    if (!response.ok) {
-        throw new Error(`Request failed (${response.status}). Please try again.`);
-    }
-
-    if (response.status === 204) return null;
-
-    const text = await response.text();
-    return text ? JSON.parse(text) : null;
+    return response.status === 204 || response.data === "" ? null : response.data;
 }
 
 export default function Notes() {

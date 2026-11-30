@@ -8,6 +8,7 @@ import ProjectSummary from "../components/team/ProjectSummary";
 import MemberForm from "../components/team/MemberForm";
 import MembersSection from "../components/team/MembersSection";
 import { getMemberProjectName, getMembersForProject, getProjectName } from "../components/team/teamUtils";
+import axios from "axios";
 
 const PROJECTS_API = "http://localhost:3000/projects";
 const TEAM_MEMBERS_API = "http://localhost:3000/teamMembers";
@@ -15,13 +16,8 @@ const USERS_API = "http://localhost:3000/users";
 const EMPTY_FORM = { name: "", email: "", department: "", projectName: "", role: "" };
 
 async function sendMember(url, method, data) {
-    const response = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-    });
-    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-    return response.json();
+    const response = await axios.request({ url, method, data });
+    return response.data;
 }
 
 export default function Team() {
@@ -60,14 +56,11 @@ export default function Team() {
             if (refreshedUser) userRef.current = { ...userRef.current, ...refreshedUser };
             const manager = PMS.isManager(userRef.current);
             const [projectsResponse, membersResponse] = await Promise.all([
-                fetch(PROJECTS_API),
-                fetch(TEAM_MEMBERS_API)
+                axios.get(PROJECTS_API),
+                axios.get(TEAM_MEMBERS_API)
             ]);
-            if (!projectsResponse.ok) throw new Error(`Projects API error: ${projectsResponse.status}`);
-            if (!membersResponse.ok) throw new Error(`Team Members API error: ${membersResponse.status}`);
-
-            const projectsData = await projectsResponse.json();
-            const membersData = await membersResponse.json();
+            const projectsData = projectsResponse.data;
+            const membersData = membersResponse.data;
             const usersData = manager ? await PMS.fetchCollection("users") : [];
             if (!Array.isArray(projectsData)) throw new Error("Projects API did not return an array.");
             if (!Array.isArray(membersData)) throw new Error("Team Members API did not return an array.");
@@ -166,8 +159,7 @@ export default function Team() {
         if (!confirm(`Remove ${member.name || "this member"}? This deletes the member record.`)) return;
 
         try {
-            const response = await fetch(`${TEAM_MEMBERS_API}/${encodeURIComponent(memberId)}`, { method: "DELETE" });
-            if (!response.ok) throw new Error(`Delete request failed with status ${response.status}`);
+            await axios.delete(`${TEAM_MEMBERS_API}/${encodeURIComponent(memberId)}`);
             await loadTeamMembers();
         } catch (error) {
             console.error("Delete member error:", error);
@@ -250,23 +242,25 @@ export default function Team() {
                 if (!Array.isArray(account.projectIds)) account.projectIds = [];
                 const projectIds = new Set(account.projectIds.map(String));
                 projectIds.add(String(project.id));
-                const userResponse = await fetch(`${USERS_API}/${encodeURIComponent(account.id)}`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ projectIds: Array.from(projectIds) })
-                });
-                if (!userResponse.ok) throw new Error(`Unable to update project access for ${account.email}`);
+                try {
+                    await axios.patch(`${USERS_API}/${encodeURIComponent(account.id)}`, {
+                        projectIds: Array.from(projectIds)
+                    });
+                } catch {
+                    throw new Error(`Unable to update project access for ${account.email}`);
+                }
 
                 const assignedUserIds = new Set(
                     Array.isArray(project.assignedUserIds) ? project.assignedUserIds.map(String) : []
                 );
                 assignedUserIds.add(String(account.id));
-                const projectResponse = await fetch(`${PROJECTS_API}/${encodeURIComponent(project.id)}`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ assignedUserIds: Array.from(assignedUserIds) })
-                });
-                if (!projectResponse.ok) throw new Error(`Unable to update project assignment for ${account.email}`);
+                try {
+                    await axios.patch(`${PROJECTS_API}/${encodeURIComponent(project.id)}`, {
+                        assignedUserIds: Array.from(assignedUserIds)
+                    });
+                } catch {
+                    throw new Error(`Unable to update project assignment for ${account.email}`);
+                }
             }
 
             chooseProject(String(project.id));

@@ -3,7 +3,7 @@ import { navigate } from "../utils/router";
 import PMS from "../utils/pms";
 import LayoutSidebar from "./layout/LayoutSidebar";
 import LayoutTopbar from "./layout/LayoutTopbar";
-import { resetSearchCache } from "./layout/LayoutSearch";
+import { resetSearchCache } from "./layout/searchCache";
 
 export default function Layout({ activePage, children }) {
     const projectId = PMS.projectIdFromUrl();

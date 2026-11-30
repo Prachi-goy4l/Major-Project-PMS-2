@@ -1,9 +1,12 @@
 import { formatDate, priorityClass, STATUSES, statusClass } from "./taskUtils";
 
+
+//check if it the user is team member or manager
 function canUpdateTask(task, user, teamMembers) {
     if (!user || user.role === "Manager") {
         return false;
     }
+    //only team member of the project can be assigned
     const assignedMember = teamMembers.find((member) =>
         String(member.userId) === String(user.id) &&
         Array.isArray(member.projectIds) &&
@@ -14,12 +17,15 @@ function canUpdateTask(task, user, teamMembers) {
         (!task.assignedToUserId && !assignedMember && task.assignedTo === user.name);
 }
 
+
+//Receive one task object and display its information.
 function TaskRow({ task, projectById, manager, user, teamMembers, onEdit, onDelete, onStatusChange }) {
     const deadline = formatDate(task.deadline, { month: "short", day: "numeric", year: "numeric" });
     const projectName = projectById.get(String(task.projectId))?.projectName || "Unknown project";
     let actions;
 
     if (manager) {
+        //he can edit and delete task else only update by team members
         actions = (
             <>
                 <button
@@ -75,6 +81,8 @@ function TaskRow({ task, projectById, manager, user, teamMembers, onEdit, onDele
     );
 }
 
+
+//Receive the entire array and generate a TaskRow for each task.
 export function TaskRows({ tasks, ...rowProps }) {
     return tasks.map((task) => <TaskRow key={task.id} {...rowProps} task={task} />);
 }

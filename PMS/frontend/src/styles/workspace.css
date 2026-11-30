@@ -9,7 +9,7 @@
     align-items: center;
     gap: 0.6vw;
     color: #d96c54;
-    font-size: 0.95vw;
+    font-size: clamp(0.75rem, 0.95vw, 0.9375rem);
     font-weight: 700;
 }
 
@@ -34,21 +34,21 @@
 
 .workspace-eyebrow {
     color: #737985;
-    font-size: 0.75vw;
+    font-size: clamp(0.625rem, 0.75vw, 0.75rem);
     font-weight: 800;
     letter-spacing: .12em;
 }
 
 .workspace-heading h1 {
     margin: 0.4vh 0;
-    font-size: 2.2vw;
+    font-size: clamp(1.75rem, 2.2vw, 2.125rem);
 }
 
 .workspace-heading p,
 .workspace-panel-heading p {
     margin: 0;
     color: #737985;
-    font-size: 0.95vw;
+    font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
 }
 
 .workspace-status {
@@ -57,7 +57,7 @@
     border-radius: 2vw;
     color: #287a58;
     background: #e4f5ec;
-    font-size: 0.8vw;
+    font-size: clamp(0.6875rem, 0.8vw, 0.8125rem);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -113,13 +113,13 @@
 }
 
 .workspace-stat strong {
-    font-size: 1.6vw;
+    font-size: clamp(1.25rem, 1.6vw, 1.5625rem);
     line-height: 1;
 }
 
 .workspace-stat div span {
     color: #737985;
-    font-size: 0.8vw;
+    font-size: clamp(0.6875rem, 0.8vw, 0.8125rem);
 }
 
 .workspace-panel {
@@ -136,7 +136,7 @@
 
 .workspace-panel-heading h2 {
     margin: 0 0 0.6vh;
-    font-size: 1.15vw;
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
 }
 
 .workspace-panel-heading a {
@@ -183,7 +183,7 @@
 
 .workspace-task-row strong {
     overflow: hidden;
-    font-size: 0.95vw;
+    font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -191,7 +191,7 @@
 .workspace-task-row span,
 .workspace-empty {
     color: #737985;
-    font-size: 0.8vw;
+    font-size: clamp(0.6875rem, 0.8vw, 0.8125rem);
 }
 
 .workspace-task-status {
@@ -199,7 +199,7 @@
     padding: 0.6vh 0.7vw;
     border-radius: 1vw;
     background: #fff2d9;
-    font-size: 0.75vw !important;
+    font-size: clamp(0.625rem, 0.75vw, 0.75rem) !important;
     font-weight: 700;
 }
 
@@ -237,15 +237,15 @@
 }
 
 .workspace-member strong {
-    font-size: 0.9vw;
+    font-size: clamp(0.8125rem, 0.9vw, 0.875rem);
 }
 
 .workspace-member small {
     color: #737985;
-    font-size: 0.75vw;
+    font-size: clamp(0.625rem, 0.75vw, 0.75rem);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5rem) {
     .workspace-page {
         width: 92vw;
         margin: 3vh auto;
@@ -266,20 +266,20 @@
     }
 
     .workspace-heading h1 {
-        font-size: 4vw;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
     }
 
     .workspace-heading p,
     .workspace-panel-heading p {
-        font-size: 1.7vw;
+        font-size: clamp(0.8125rem, 1.7vw, 1rem);
     }
 
     .workspace-eyebrow {
-        font-size: 1.3vw;
+        font-size: clamp(0.6875rem, 1.3vw, 0.8125rem);
     }
 
     .workspace-status {
-        font-size: 1.4vw;
+        font-size: clamp(0.6875rem, 1.4vw, 0.875rem);
     }
 
     .workspace-stat {
@@ -287,28 +287,28 @@
     }
 
     .workspace-stat strong {
-        font-size: 3vw;
+        font-size: clamp(1.25rem, 3vw, 1.5rem);
     }
 
     .workspace-stat div span {
-        font-size: 1.5vw;
+        font-size: clamp(0.6875rem, 1.5vw, 0.8125rem);
     }
 
     .workspace-panel-heading h2 {
-        font-size: 2.3vw;
+        font-size: clamp(1rem, 2.3vw, 1.125rem);
     }
 
     .workspace-task-row strong {
-        font-size: 1.8vw;
+        font-size: clamp(0.8125rem, 1.8vw, 0.9375rem);
     }
 
     .workspace-task-row span,
     .workspace-empty {
-        font-size: 1.5vw;
+        font-size: clamp(0.6875rem, 1.5vw, 0.8125rem);
     }
 
     .workspace-task-status {
-        font-size: 1.4vw !important;
+        font-size: clamp(0.625rem, 1.4vw, 0.75rem) !important;
     }
 
     .workspace-member {
@@ -321,15 +321,15 @@
     }
 
     .workspace-member strong {
-        font-size: 1.7vw;
+        font-size: clamp(0.8125rem, 1.7vw, 0.875rem);
     }
 
     .workspace-member small {
-        font-size: 1.4vw;
+        font-size: clamp(0.625rem, 1.4vw, 0.75rem);
     }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25rem) {
     .workspace-page {
         width: 94vw;
     }
@@ -349,11 +349,11 @@
     }
 
     .workspace-heading h1 {
-        font-size: 5vw;
+        font-size: clamp(1.5rem, 5vw, 1.75rem);
     }
 
     .workspace-status {
-        font-size: 1.8vw;
+        font-size: clamp(0.6875rem, 1.8vw, 0.875rem);
     }
 
     .workspace-panel {

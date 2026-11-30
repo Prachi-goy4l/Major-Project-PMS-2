@@ -4,6 +4,7 @@ import LoginForm from "../components/auth/LoginForm";
 import "../styles/login.css";
 import { navigate } from "../utils/router";
 import { createSessionId } from "../utils/pms";
+import axios from "axios";
 
 export default function Login() {
     useEffect(() => {
@@ -21,14 +22,8 @@ export default function Login() {
         const trimmedPassword = password.trim();
 
         try {
-            const response = await fetch("http://localhost:3000/users");
-
-            if (!response.ok) {
-                alert("JSON Server is not running.");
-                return;
-            }
-
-            const users = await response.json();
+            const response = await axios.get("http://localhost:3000/users");
+            const users = response.data;
             const user = users.find(function (item) {
                 return item.email === trimmedEmail && item.password === trimmedPassword;
             });

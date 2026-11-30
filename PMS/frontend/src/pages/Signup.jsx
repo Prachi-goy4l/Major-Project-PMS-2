@@ -3,6 +3,7 @@ import AuthLayout from "../components/auth/AuthLayout";
 import SignupForm from "../components/auth/SignupForm";
 import "../styles/signup.css";
 import { navigate } from "../utils/router";
+import axios from "axios";
 
 export default function Signup() {
     useEffect(() => {
@@ -33,13 +34,8 @@ export default function Signup() {
         }
 
         try {
-            const response = await fetch("http://localhost:3000/users");
-
-            if (!response.ok) {
-                throw new Error("Could not connect to JSON Server");
-            }
-
-            const users = await response.json();
+            const response = await axios.get("http://localhost:3000/users");
+            const users = response.data;
             const existingUser = users.find(function (user) {
                 return user.email.toLowerCase() === trimmedEmail.toLowerCase();
             });
@@ -57,17 +53,7 @@ export default function Signup() {
                 projectIds: []
             };
 
-            const addUserResponse = await fetch("http://localhost:3000/users", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(newUser)
-            });
-
-            if (!addUserResponse.ok) {
-                throw new Error("Could not create account");
-            }
+            await axios.post("http://localhost:3000/users", newUser);
 
             alert("Account created successfully!");
             navigate("/login");

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import NotificationDropdown from "./notification/NotificationDropdown";
+import axios from "axios";
 
 const API_URL = "http://localhost:3000";
 const TASKS_URL = `${API_URL}/tasks`;
@@ -83,9 +84,8 @@ function markAsRead(id) {
 
 async function fetchList(url) {
     try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-        const data = await response.json();
+        const response = await axios.get(url);
+        const data = response.data;
         return Array.isArray(data) ? data : [];
     } catch (error) {
         console.error("Notification data could not be loaded:", error);

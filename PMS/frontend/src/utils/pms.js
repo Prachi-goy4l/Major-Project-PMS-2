@@ -1,4 +1,6 @@
 // Port of JAVASCRIPT/app-access.js (the shared "PMS" helper object).
+import axios from "axios";
+
 export const API_URL = "http://localhost:3000";
 const SESSION_KEY = "pmsSession";
 const USER_KEY = "loggedInUser";
@@ -95,11 +97,8 @@ export function urlForPage(page, projectId) {
 }
 
 export async function fetchCollection(collection) {
-    const response = await fetch(`${API_URL}/${collection}`);
-    if (!response.ok) {
-        throw new Error(`Unable to load ${collection} (${response.status})`);
-    }
-    const records = await response.json();
+    const response = await axios.get(`${API_URL}/${collection}`);
+    const records = response.data;
     if (!Array.isArray(records)) {
         throw new Error(`${collection} response was not a list`);
     }
@@ -111,11 +110,8 @@ export async function refreshCurrentUser() {
     if (!user || !user.id) {
         return null;
     }
-    const response = await fetch(`${API_URL}/users/${encodeURIComponent(user.id)}`);
-    if (!response.ok) {
-        throw new Error(`Unable to refresh the signed-in user (${response.status})`);
-    }
-    const currentUser = await response.json();
+    const response = await axios.get(`${API_URL}/users/${encodeURIComponent(user.id)}`);
+    const currentUser = response.data;
     saveUser(currentUser);
     return currentUser;
 }

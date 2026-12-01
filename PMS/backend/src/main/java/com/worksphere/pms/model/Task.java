@@ -57,8 +57,8 @@ public class Task {
     public Long getAssignedToUserId() { return assignedToUserId; }
     public void setAssignedToUserId(Long assignedToUserId) { this.assignedToUserId = assignedToUserId; }
 
-    public Project getProject() { return project; }
-    public void setProject(Project project) { this.project = project; }
+//    public Project getProject() { return project; }
+//    public void setProject(Project project) { this.project = project; }
 
     public String getPriority() { return priority; }
     public void setPriority(String priority) { this.priority = priority; }

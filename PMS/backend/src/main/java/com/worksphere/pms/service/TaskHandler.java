@@ -2,7 +2,6 @@ package com.worksphere.pms.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.worksphere.pms.model.Project;
 import com.worksphere.pms.model.Task;
 import com.worksphere.pms.repository.ProjectRepository;
 import com.worksphere.pms.repository.TaskRepository;

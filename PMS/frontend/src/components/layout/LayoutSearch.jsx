@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "../../utils/router";
 import PMS from "../../utils/pms";
-
-let searchableRecordsPromise = null;
-
-export function resetSearchCache() {
-    searchableRecordsPromise = null;
-}
+import { searchableRecordsCache } from "./searchCache";
 
 async function searchEverything(query, isOverallDashboard) {
     const searchTerm = query.trim().toLocaleLowerCase();
@@ -14,8 +9,8 @@ async function searchEverything(query, isOverallDashboard) {
         return [];
     }
 
-    if (!searchableRecordsPromise) {
-        searchableRecordsPromise = Promise.all([
+    if (!searchableRecordsCache.promise) {
+        searchableRecordsCache.promise = Promise.all([
             PMS.fetchCollection("projects"),
             PMS.fetchCollection("tasks"),
             PMS.fetchCollection("teamMembers")
@@ -72,12 +67,12 @@ async function searchEverything(query, isOverallDashboard) {
                 };
             });
         }).catch(function (error) {
-            searchableRecordsPromise = null;
+            searchableRecordsCache.promise = null;
             throw error;
         });
     }
 
-    const records = await searchableRecordsPromise;
+    const records = await searchableRecordsCache.promise;
     return records.filter((record) => record.searchText.includes(searchTerm));
 }
 

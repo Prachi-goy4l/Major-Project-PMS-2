@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+
+.env
+.env.properties
+.env.local
+node_modules/
+target/

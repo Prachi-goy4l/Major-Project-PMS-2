@@ -1,8 +1,8 @@
 package com.worksphere.pms.controller;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import com.worksphere.pms.service.ResourceHandler;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

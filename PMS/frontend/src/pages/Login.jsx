@@ -24,6 +24,11 @@ export default function Login() {
         try {
             const response = await axios.get("http://localhost:3000/users");
             const users = response.data;
+            if (!Array.isArray(users)) {
+                console.error("Invalid users response from backend:", users);
+                alert("The backend returned an invalid response. Restart the Spring Boot backend and try again.");
+                return;
+            }
             const user = users.find(function (item) {
                 return item.email === trimmedEmail && item.password === trimmedPassword;
             });
@@ -49,8 +54,8 @@ export default function Login() {
                 alert("Invalid email or password.");
             }
         } catch (error) {
-            console.error(error);
-            alert("Unable to connect to JSON Server.");
+            console.error("Login request failed:", error);
+            alert("Unable to connect to the backend API. Make sure Spring Boot is running on port 3000.");
         }
     }
 

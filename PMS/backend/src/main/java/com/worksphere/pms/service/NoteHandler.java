@@ -1,14 +1,12 @@
 package com.worksphere.pms.service;
 
-public package com.worksphere.pms.service;
-
 import java.time.Instant;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import com.worksphere.pms.model.Note;
 import com.worksphere.pms.model.Project;
 import com.worksphere.pms.repository.NoteRepository;
@@ -81,7 +79,4 @@ public class NoteHandler extends AbstractJpaHandler<Note> {
         put(out, "updatedAt", note.getUpdatedAt());
         return out;
     }
-}
- {
-    
 }

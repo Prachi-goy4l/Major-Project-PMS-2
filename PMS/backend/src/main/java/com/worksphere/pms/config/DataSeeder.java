@@ -1,8 +1,8 @@
 package com.worksphere.pms.config;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import com.worksphere.pms.repository.ProjectRepository;
 import com.worksphere.pms.repository.UserRepository;
 import com.worksphere.pms.service.ResourceHandler;

@@ -33,12 +33,7 @@ html {
 }
 
 body {
-    display: grid;
-    grid-template-areas:
-        "sidebar topbar"
-        "sidebar content";
-    grid-template-columns: 15rem minmax(0, 1fr);
-    grid-template-rows: 4rem minmax(0, 1fr);
+    display: block;
     min-height: 100vh;
     font-family: "Segoe UI", Arial, sans-serif;
     background: var(--layout-canvas);
@@ -46,7 +41,17 @@ body {
     line-height: 1.6;
 }
 
-body.layout-portfolio {
+#root {
+    display: grid;
+    grid-template-areas:
+        "sidebar topbar"
+        "sidebar content";
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: 4rem minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+body.layout-portfolio #root {
     grid-template-areas:
         "topbar"
         "content";
@@ -574,7 +579,7 @@ body.layout-portfolio .layout-user {
 }
 
 @media (max-width: 47.5rem) {
-    body {
+    #root {
         grid-template-areas:
             "topbar"
             "content";
@@ -613,7 +618,7 @@ body.layout-portfolio .layout-user {
         padding: 0 0.875rem;
     }
 
-    body.layout-portfolio {
+    body.layout-portfolio #root {
         grid-template-rows: auto minmax(0, 1fr);
     }
 

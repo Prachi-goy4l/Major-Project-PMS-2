@@ -285,6 +285,13 @@ nav ul li a.active {
   margin-top: auto;
 }
 /* The overall dashboard keeps its unique styling inside the shared layout shell. */
+.layout-overall-dashboard .layout-main {
+  display: flex;
+  flex-direction: column;
+}
+.layout-overall-dashboard .layout-main > .main-content {
+  flex: 1;
+}
 .layout-overall-dashboard .dashboard-content {
   max-width: 80rem;
   padding-top: 1.25rem;

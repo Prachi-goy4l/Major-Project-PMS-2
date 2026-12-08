@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import AuthLayout from "../components/auth/AuthLayout";
 import LoginForm from "../components/auth/LoginForm";
-import "../styles/login.css";
 import { navigate } from "../utils/router";
 import { createSessionId } from "../utils/pms";
 import axios from "axios";

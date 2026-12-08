@@ -5,7 +5,6 @@ import ProjectModal from "../components/projects/ProjectModal";
 import ProjectsHeader from "../components/projects/ProjectsHeader";
 import ProjectsToolbar from "../components/projects/ProjectsToolbar";
 import { EMPTY_FORM } from "../components/projects/projectUtils";
-import "../styles/projects.css";
 import PMS from "../utils/pms";
 import axios from "axios";
 

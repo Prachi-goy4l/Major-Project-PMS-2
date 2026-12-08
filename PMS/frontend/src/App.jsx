@@ -13,6 +13,7 @@ import Meetings from "./pages/Meetings";
 import Notes from "./pages/Notes";
 import Profile from "./pages/Profile";
 
+import landingCss from "./styles/landing.css?inline";
 import loginCss from "./styles/login.css?inline";
 import signupCss from "./styles/signup.css?inline";
 import dashboardCss from "./styles/dashboard.css?inline";
@@ -24,21 +25,22 @@ import meetingsCss from "./styles/meetings.css?inline";
 import notesCss from "./styles/notes.css?inline";
 import profileCss from "./styles/profile.css?inline";
 import layoutCss from "./styles/layout.css?inline";
+import notificationCss from "./styles/notification.css?inline";
 
 // path -> page component, the stylesheets that page used (order matters for
 // the cascade) and whether a signed-in user is required.
 const ROUTES = {
-    "/": { Component: Landing, styles: [] },
+    "/": { Component: Landing, styles: [landingCss] },
     "/login": { Component: Login, styles: [loginCss] },
     "/signup": { Component: Signup, styles: [signupCss] },
-    "/dashboard": { Component: Dashboard, styles: [dashboardCss, layoutCss], protectedRoute: true },
-    "/projects": { Component: Projects, styles: [projectsCss, layoutCss], protectedRoute: true },
-    "/project-dashboard": { Component: ProjectDashboard, styles: [workspaceCss, layoutCss], protectedRoute: true },
-    "/tasks": { Component: Tasks, styles: [taskCss, layoutCss], protectedRoute: true },
-    "/team": { Component: Team, styles: [teamCss, layoutCss], protectedRoute: true },
-    "/meetings": { Component: Meetings, styles: [layoutCss, meetingsCss] },
-    "/notes": { Component: Notes, styles: [notesCss, layoutCss] },
-    "/profile": { Component: Profile, styles: [layoutCss, profileCss], protectedRoute: true }
+    "/dashboard": { Component: Dashboard, styles: [dashboardCss, layoutCss, notificationCss], protectedRoute: true },
+    "/projects": { Component: Projects, styles: [projectsCss, layoutCss, notificationCss], protectedRoute: true },
+    "/project-dashboard": { Component: ProjectDashboard, styles: [workspaceCss, layoutCss, notificationCss], protectedRoute: true },
+    "/tasks": { Component: Tasks, styles: [taskCss, layoutCss, notificationCss], protectedRoute: true },
+    "/team": { Component: Team, styles: [teamCss, layoutCss, notificationCss], protectedRoute: true },
+    "/meetings": { Component: Meetings, styles: [layoutCss, meetingsCss, notificationCss] },
+    "/notes": { Component: Notes, styles: [notesCss, layoutCss, notificationCss] },
+    "/profile": { Component: Profile, styles: [layoutCss, profileCss, notificationCss], protectedRoute: true }
 };
 
 export default function App() {

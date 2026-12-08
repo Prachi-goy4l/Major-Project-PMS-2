@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import AuthLayout from "../components/auth/AuthLayout";
 import SignupForm from "../components/auth/SignupForm";
-import "../styles/signup.css";
 import { navigate } from "../utils/router";
 import axios from "axios";
 

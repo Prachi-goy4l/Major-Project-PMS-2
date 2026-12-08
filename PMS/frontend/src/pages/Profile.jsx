@@ -4,7 +4,6 @@ import ProfileActions from "../components/profile/ProfileActions";
 import ProfileHeader from "../components/profile/ProfileHeader";
 import ProfileInformation from "../components/profile/ProfileInformation";
 import ProfileWorkspace from "../components/profile/ProfileWorkspace";
-import "../styles/profile.css";
 import { navigate } from "../utils/router";
 import PMS from "../utils/pms";
 

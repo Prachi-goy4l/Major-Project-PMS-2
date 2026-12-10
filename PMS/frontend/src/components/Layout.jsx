@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { navigate } from "../utils/router";
+import { useNavigate } from "react-router-dom";
 import PMS from "../utils/pms";
 import LayoutSidebar from "./layout/LayoutSidebar";
 import LayoutTopbar from "./layout/LayoutTopbar";
 import { resetSearchCache } from "./layout/searchCache";
 
 export default function Layout({ activePage, children }) {
+    const navigate = useNavigate();
     const projectId = PMS.projectIdFromUrl();
     const isOverallDashboard = activePage === "dashboard";
     const isProjectsPage = activePage === "projects" && !projectId;

@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import ProfileActions from "../components/profile/ProfileActions";
 import ProfileHeader from "../components/profile/ProfileHeader";
 import ProfileInformation from "../components/profile/ProfileInformation";
 import ProfileWorkspace from "../components/profile/ProfileWorkspace";
-import { navigate } from "../utils/router";
 import PMS from "../utils/pms";
 
 export default function Profile() {
+    const navigate = useNavigate();
     useEffect(() => {
         document.title = "My Profile - WorkSphere";
     }, []);

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import PMS from "../utils/pms";
-import { navigate } from "../utils/router";
 import TeamHeader from "../components/team/TeamHeader";
 import ProjectSelector from "../components/team/ProjectSelector";
 import ProjectSummary from "../components/team/ProjectSummary";
@@ -21,6 +21,7 @@ async function sendMember(url, method, data) {
 }
 
 export default function Team() {
+    const navigate = useNavigate();
     useEffect(() => {
         document.title = "Team Members - Project Management System";
     }, []);
@@ -84,7 +85,7 @@ export default function Team() {
             console.error("Team loading error:", error);
             setStatus("error");
         }
-    }, [workspaceProjectId, chooseProject]);
+    }, [workspaceProjectId, chooseProject, navigate]);
 
     useEffect(() => {
         if (currentUser) loadTeamMembers();

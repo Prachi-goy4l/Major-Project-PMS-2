@@ -1,4 +1,4 @@
-import { Link } from "../../utils/router";
+import { Link } from "react-router-dom";
 import AppIcon from "../AppIcon";
 
 export default function LayoutNavigation({ links, activePage, withIcons, onNavigate }) {

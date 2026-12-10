@@ -1,5 +1,5 @@
+import { useNavigate } from "react-router-dom";
 import PMS from "../../utils/pms";
-import { navigate } from "../../utils/router";
 
 export default function NotesToolbar({
     initialized,
@@ -15,6 +15,7 @@ export default function NotesToolbar({
     onSort,
     onCategory
 }) {
+    const navigate = useNavigate();
     return (
         <>
             <div className="notes-toolbar">

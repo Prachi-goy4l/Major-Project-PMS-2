@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "../../utils/router";
+import { Link } from "react-router-dom";
 import PMS from "../../utils/pms";
 import { searchableRecordsCache } from "./searchCache";
 import AppIcon from "../AppIcon";

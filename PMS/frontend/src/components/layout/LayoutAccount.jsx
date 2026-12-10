@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "../../utils/router";
+import { Link } from "react-router-dom";
 import AppIcon from "../AppIcon";
 
 export default function LayoutAccount({ displayName, onSignOut }) {

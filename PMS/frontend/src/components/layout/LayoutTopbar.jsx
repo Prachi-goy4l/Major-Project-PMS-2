@@ -3,6 +3,7 @@ import LayoutAccount from "./LayoutAccount";
 import LayoutNavigation from "./LayoutNavigation";
 import LayoutSearch from "./LayoutSearch";
 import NotificationBell from "../NotificationBell";
+import AppIcon from "../AppIcon";
 
 export default function LayoutTopbar({
     links,
@@ -20,7 +21,7 @@ export default function LayoutTopbar({
                 <>
                     <Link className="layout-brand" to="/">
                         <span className="layout-brand-icon" aria-hidden="true">
-                            <i className="fa-solid fa-layer-group"></i>
+                            <AppIcon name="fa-solid fa-layer-group" />
                         </span>
                         <span>WorkSphere</span>
                     </Link>
@@ -36,7 +37,7 @@ export default function LayoutTopbar({
                     aria-expanded={menuOpen ? "true" : "false"}
                     onClick={onMenuToggle}
                 >
-                    <i className="fa-solid fa-bars" aria-hidden="true"></i>
+                    <AppIcon name="fa-solid fa-bars" />
                 </button>
             )}
 

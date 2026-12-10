@@ -1,25 +1,10 @@
-import { formatDate, priorityClass, STATUSES, statusClass } from "./taskUtils";
-
-
-//check if it the user is team member or manager
-function canUpdateTask(task, user, teamMembers) {
-    if (!user || user.role === "Manager") {
-        return false;
-    }
-    //only team member of the project can be assigned
-    const assignedMember = teamMembers.find((member) =>
-        String(member.userId) === String(user.id) &&
-        Array.isArray(member.projectIds) &&
-        member.projectIds.map(String).includes(String(task.projectId)) &&
-        member.name === task.assignedTo
-    );
-    return String(task.assignedToUserId || assignedMember?.userId || "") === String(user.id) ||
-        (!task.assignedToUserId && !assignedMember && task.assignedTo === user.name);
-}
+import { useState } from "react";
+import { canUpdateTask, formatDate, priorityClass, STATUSES, statusClass } from "./taskUtils";
 
 
 //Receive one task object and display its information.
 function TaskRow({ task, projectById, manager, user, teamMembers, onEdit, onDelete, onStatusChange }) {
+    const [savingStatus, setSavingStatus] = useState(false);
     const deadline = formatDate(task.deadline, { month: "short", day: "numeric", year: "numeric" });
     const projectName = projectById.get(String(task.projectId))?.projectName || "Unknown project";
     let actions;
@@ -52,7 +37,20 @@ function TaskRow({ task, projectById, manager, user, teamMembers, onEdit, onDele
                 className="task-status-select"
                 aria-label={`Update status for ${task.taskName ?? ""}`}
                 value={task.status}
-                onChange={(event) => onStatusChange(task, event.target.value)}
+                disabled={savingStatus}
+                onChange={async (event) => {
+                    const previousStatus = task.status;
+                    const nextStatus = event.target.value;
+                    setSavingStatus(true);
+                    try {
+                        const updated = await onStatusChange(task, nextStatus);
+                        if (updated === false) {
+                            event.target.value = previousStatus;
+                        }
+                    } finally {
+                        setSavingStatus(false);
+                    }
+                }}
             >
                 {STATUSES.map((status) => (
                     <option key={status} value={status}>{status}</option>

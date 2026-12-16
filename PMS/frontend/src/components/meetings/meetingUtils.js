@@ -1,7 +1,7 @@
 import PMS from "../../utils/pms";
 import axios from "axios";
 
-export const API = "https://worksphere-backend.onrender.com";
+export const API = PMS.API_URL;
 export const ENDPOINTS = {
     projects: `${API}/projects`,
     members: `${API}/teamMembers`,

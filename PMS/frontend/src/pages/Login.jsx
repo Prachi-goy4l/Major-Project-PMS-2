@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthLayout from "../components/auth/AuthLayout";
 import LoginForm from "../components/auth/LoginForm";
-import { createSessionId } from "../utils/pms";
+import { API_URL, createSessionId } from "../utils/pms";
 import axios from "axios";
 
 export default function Login() {
@@ -22,7 +22,7 @@ export default function Login() {
         const trimmedPassword = password.trim();
 
         try {
-            const response = await axios.get("https://worksphere-backend.onrender.com/users");
+            const response = await axios.get(`${API_URL}/users`);
             const users = response.data;
             if (!Array.isArray(users)) {
                 console.error("Invalid users response from backend:", users);
@@ -55,7 +55,7 @@ export default function Login() {
             }
         } catch (error) {
             console.error("Login request failed:", error);
-            alert("Unable to connect to the backend API. Make sure Spring Boot is running on port 3000.");
+            alert("Unable to connect to the backend API.");
         }
     }
 

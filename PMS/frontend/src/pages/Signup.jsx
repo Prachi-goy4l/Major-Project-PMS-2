@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthLayout from "../components/auth/AuthLayout";
 import SignupForm from "../components/auth/SignupForm";
+import { API_URL } from "../utils/pms";
 import axios from "axios";
 
 export default function Signup() {
@@ -34,7 +35,7 @@ export default function Signup() {
         }
 
         try {
-            const response = await axios.get("https://worksphere-backend.onrender.com/users");
+            const response = await axios.get(`${API_URL}/users`);
             const users = response.data;
             const existingUser = users.find(function (user) {
                 return user.email.toLowerCase() === trimmedEmail.toLowerCase();
@@ -53,7 +54,7 @@ export default function Signup() {
                 projectIds: []
             };
 
-            await axios.post("https://worksphere-backend.onrender.com/users", newUser);
+            await axios.post(`${API_URL}/users`, newUser);
 
             alert("Account created successfully!");
             navigate("/login");

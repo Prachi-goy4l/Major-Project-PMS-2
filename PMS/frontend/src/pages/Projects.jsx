@@ -8,9 +8,9 @@ import { EMPTY_FORM } from "../components/projects/projectUtils";
 import PMS from "../utils/pms";
 import axios from "axios";
 
-const API_URL = "https://worksphere-backend.onrender.com/projects";
-const USERS_API_URL = "https://worksphere-backend.onrender.com/users";
-const TEAM_MEMBERS_API_URL = "https://worksphere-backend.onrender.com/teamMembers";
+const API_URL = `${PMS.API_URL}/projects`;
+const USERS_API_URL = `${PMS.API_URL}/users`;
+const TEAM_MEMBERS_API_URL = `${PMS.API_URL}/teamMembers`;
 
 export default function Projects() {
     useEffect(() => {

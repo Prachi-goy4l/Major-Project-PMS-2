@@ -10,7 +10,7 @@ import NoteModal from "../components/notes/NoteModal";
 import { normalize } from "../components/notes/notesUtils";
 import axios from "axios";
 
-const API_URL = "https://worksphere-backend.onrender.com";
+const API_URL = PMS.API_URL;
 const NOTES_URL = `${API_URL}/notes`;
 
 const EMPTY_FORM = {

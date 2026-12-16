@@ -1,7 +1,8 @@
 // Port of JAVASCRIPT/app-access.js (the shared "PMS" helper object).
 import axios from "axios";
 
-export const API_URL = "https://worksphere-backend.onrender.com";
+export const API_URL = (import.meta.env.VITE_API_URL ||
+    "https://major-project-pms-2-backend.onrender.com").replace(/\/$/, "");
 const SESSION_KEY = "pmsSession";
 const USER_KEY = "loggedInUser";
 

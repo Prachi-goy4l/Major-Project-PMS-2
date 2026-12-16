@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AuthLayout from "../components/auth/AuthLayout";
 import SignupForm from "../components/auth/SignupForm";
-import { navigate } from "../utils/router";
 import axios from "axios";
 
 export default function Signup() {
+    const navigate = useNavigate();
     useEffect(() => {
         document.title = "WorkSphere - Sign Up";
     }, []);

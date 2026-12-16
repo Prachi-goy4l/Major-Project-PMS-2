@@ -1,4 +1,5 @@
-import { Link } from "../../utils/router";
+import { Link } from "react-router-dom";
+import AppIcon from "../AppIcon";
 
 export default function LayoutNavigation({ links, activePage, withIcons, onNavigate }) {
     return (
@@ -15,7 +16,7 @@ export default function LayoutNavigation({ links, activePage, withIcons, onNavig
                         >
                             {withIcons ? (
                                 <>
-                                    <i className={`fa-solid ${link.icon}`} aria-hidden="true"></i>
+                                    <AppIcon name={`fa-solid ${link.icon}`} />
                                     <span>{link.label}</span>
                                 </>
                             ) : (

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "../../utils/router";
+import { Link } from "react-router-dom";
 import PMS from "../../utils/pms";
 import { searchableRecordsCache } from "./searchCache";
+import AppIcon from "../AppIcon";
 
 async function searchEverything(query, isOverallDashboard) {
     const searchTerm = query.trim().toLocaleLowerCase();
@@ -127,7 +128,7 @@ export default function LayoutSearch({ isOverallDashboard }) {
     return (
         <div className="layout-search-wrapper" ref={searchWrapperRef}>
             <label className="layout-search">
-                <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <AppIcon name="fa-solid fa-magnifying-glass" />
                 <input
                     type="search"
                     placeholder={isOverallDashboard ? "Search your projects..." : "Search projects, tasks, or team members..."}
@@ -155,7 +156,7 @@ export default function LayoutSearch({ isOverallDashboard }) {
                                 to={result.href}
                                 role="option"
                             >
-                                <i className={`fa-solid ${result.icon}`} aria-hidden="true"></i>
+                                <AppIcon name={`fa-solid ${result.icon}`} />
                                 <span className="layout-search-result-text">
                                     <strong>{result.title}</strong>
                                     <small>{`${result.type}${result.detail ? ` · ${result.detail}` : ""}`}</small>

@@ -1,4 +1,4 @@
-import { Link } from "../../utils/router";
+import { Link } from "react-router-dom";
 
 const SHORTCUTS = [
     {

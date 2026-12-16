@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from "react";
-import { Link } from "../utils/router";
+import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
+import AppIcon from "../components/AppIcon";
 import PMS from "../utils/pms";
 import useDashboardData, { getTaskStatusCounts } from "../components/dashboard/useDashboardData";
 
@@ -59,7 +60,7 @@ export default function Dashboard() {
                             </p>
                         </div>
                         <div className="user-info">
-                            <i className="fa-solid fa-circle-user"></i>
+                            <AppIcon name="fa-solid fa-circle-user" />
                             <span id="userName">{loaded ? (data.user.name || "User") : "Admin"}</span>
                         </div>
                     </div>
@@ -68,7 +69,7 @@ export default function Dashboard() {
                     <div className="stats-container">
                         <div className="stat-card">
                             <div className="stat-icon">
-                                <i className="fa-solid fa-folder-open"></i>
+                                <AppIcon name="fa-solid fa-folder-open" />
                             </div>
                             <div className="stat-details">
                                 <h3 id="totalProjects">{loaded ? data.projects.length : 0}</h3>
@@ -77,7 +78,7 @@ export default function Dashboard() {
                         </div>
                         <div className="stat-card">
                             <div className="stat-icon">
-                                <i className="fa-solid fa-list-check"></i>
+                                <AppIcon name="fa-solid fa-list-check" />
                             </div>
                             <div className="stat-details">
                                 <h3 id="totalTasks">{loaded ? data.totalTasks : 0}</h3>
@@ -86,7 +87,7 @@ export default function Dashboard() {
                         </div>
                         <div className="stat-card">
                             <div className="stat-icon">
-                                <i className="fa-solid fa-circle-check"></i>
+                                <AppIcon name="fa-solid fa-circle-check" />
                             </div>
                             <div className="stat-details">
                                 <h3 id="completedTasks">{loaded ? data.completed : 0}</h3>
@@ -95,7 +96,7 @@ export default function Dashboard() {
                         </div>
                         <div className="stat-card">
                             <div className="stat-icon">
-                                <i className="fa-solid fa-users"></i>
+                                <AppIcon name="fa-solid fa-users" />
                             </div>
                             <div className="stat-details">
                                 <h3 id="totalMembers">{loaded ? data.totalMembers : 0}</h3>
@@ -110,7 +111,7 @@ export default function Dashboard() {
                         <div className="dashboard-card">
                             <div className="card-header">
                                 <h2>
-                                    <i className="fa-solid fa-folder"></i>
+                                    <AppIcon name="fa-solid fa-folder" />
                                     Recent Projects
                                 </h2>
                                 <Link to="/projects">
@@ -143,7 +144,7 @@ export default function Dashboard() {
                         <div className="dashboard-card">
                             <div className="card-header">
                                 <h2>
-                                    <i className="fa-solid fa-list-check"></i>
+                                    <AppIcon name="fa-solid fa-list-check" />
                                     Task Overview
                                 </h2>
                             </div>

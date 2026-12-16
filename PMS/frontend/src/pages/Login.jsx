@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AuthLayout from "../components/auth/AuthLayout";
 import LoginForm from "../components/auth/LoginForm";
-import { navigate } from "../utils/router";
 import { createSessionId } from "../utils/pms";
 import axios from "axios";
 
 export default function Login() {
+    const navigate = useNavigate();
     useEffect(() => {
         document.title = "WorkSphere - Login";
     }, []);

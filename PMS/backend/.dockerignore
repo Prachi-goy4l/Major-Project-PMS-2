@@ -1,0 +1,7 @@
+target/
+.idea/
+.vercel/
+.git/
+.env
+.env.*
+*.iml

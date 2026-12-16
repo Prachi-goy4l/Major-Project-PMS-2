@@ -1,11 +1,11 @@
 import { useCallback, useEffect } from "react";
-import { Link, navigate } from "../utils/router";
+import { Link, useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import PMS from "../utils/pms";
 import useDashboardData, { getTaskStatusCounts } from "../components/dashboard/useDashboardData";
 
 export default function ProjectDashboard() {
-
+    const navigate = useNavigate();
     const projectId = PMS.projectIdFromUrl();
     const loadProject = useCallback(async ({ user: currentUser, projects, tasks, teamMembers }) => {
         if (!projectId) {
@@ -25,7 +25,7 @@ export default function ProjectDashboard() {
         );
 
         return { project, projectTasks, projectMembers };
-    }, [projectId]);
+    }, [navigate, projectId]);
 
     const { user, state: loadedState } = useDashboardData(loadProject, {
         errorMessage: "Unable to load project workspace:"

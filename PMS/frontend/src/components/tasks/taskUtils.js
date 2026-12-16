@@ -1,6 +1,39 @@
 export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const STATUSES = ["To Do", "In Progress", "Completed"];
 
+export function canUpdateTask(task, user, teamMembers) {
+    if (!user || user.role === "Manager") {
+        return false;
+    }
+
+    if (task.assignedToUserId != null &&
+        String(task.assignedToUserId) === String(user.id)) {
+        return true;
+    }
+
+    const normalizedUserName = String(user.name || "").trim().toLocaleLowerCase();
+    const normalizedAssignedName = String(task.assignedTo || "").trim().toLocaleLowerCase();
+    if (normalizedAssignedName && normalizedAssignedName === normalizedUserName) {
+        return true;
+    }
+
+    const matchingMember = teamMembers.find((member) =>
+        Array.isArray(member.projectIds) &&
+        member.projectIds.map(String).includes(String(task.projectId)) &&
+        (
+            String(member.userId) === String(user.id) ||
+            String(member.name || "").trim().toLocaleLowerCase() === normalizedUserName ||
+            String(member.name || "").trim().toLocaleLowerCase() === normalizedAssignedName
+        )
+    );
+
+    return Boolean(matchingMember) &&
+        (
+            String(matchingMember.userId) === String(user.id) ||
+            String(matchingMember.name || "").trim().toLocaleLowerCase() === normalizedAssignedName
+        );
+}
+
 export function parseDate(value) {
     if (!value) {
         return null;

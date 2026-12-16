@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "../../utils/router";
+import { Link } from "react-router-dom";
+import AppIcon from "../AppIcon";
 
 export default function LayoutAccount({ displayName, onSignOut }) {
     const [accountOpen, setAccountOpen] = useState(false);
@@ -37,15 +38,15 @@ export default function LayoutAccount({ displayName, onSignOut }) {
                     {displayName.charAt(0).toUpperCase()}
                 </span>
                 <span className="layout-user-name">{displayName}</span>
-                <i className="fa-solid fa-chevron-down layout-user-chevron" aria-hidden="true"></i>
+                <AppIcon name="fa-solid fa-chevron-down" className="layout-user-chevron" />
             </button>
             <div className="layout-account-menu" role="menu" hidden={!accountOpen}>
                 <Link className="layout-profile-link" to="/profile" role="menuitem">
-                    <i className="fa-solid fa-user" aria-hidden="true"></i>
+                    <AppIcon name="fa-solid fa-user" />
                     Profile
                 </Link>
                 <button className="layout-signout" type="button" role="menuitem" onClick={onSignOut}>
-                    <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                    <AppIcon name="fa-solid fa-right-from-bracket" />
                     Sign out
                 </button>
             </div>

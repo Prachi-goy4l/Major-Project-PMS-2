@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
-import { NAVIGATE_EVENT, navigate, readLocation } from "./utils/router";
+import { useEffect, useMemo } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import PMS from "./utils/pms";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
@@ -44,20 +44,8 @@ const ROUTES = {
 };
 
 export default function App() {
-    const [location, setLocation] = useState(readLocation);
-
-    // Keep `location` in sync with back/forward buttons and navigate() calls.
-    useEffect(() => {
-        function sync() {
-            setLocation(readLocation());
-        }
-        window.addEventListener("popstate", sync);
-        window.addEventListener(NAVIGATE_EVENT, sync);
-        return () => {
-            window.removeEventListener("popstate", sync);
-            window.removeEventListener(NAVIGATE_EVENT, sync);
-        };
-    }, []);
+    const location = useLocation();
+    const navigate = useNavigate();
 
     // Start every navigation at the top of the page.
     useEffect(() => {
@@ -84,7 +72,7 @@ export default function App() {
         if (redirectTo) {
             navigate(redirectTo, { replace: true });
         }
-    }, [redirectTo]);
+    }, [navigate, redirectTo]);
 
     if (!route || redirectTo) {
         return null;

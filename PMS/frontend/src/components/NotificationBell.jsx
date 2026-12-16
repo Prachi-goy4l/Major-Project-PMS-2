@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import NotificationDropdown from "./notification/NotificationDropdown";
 import axios from "axios";
+import AppIcon from "./AppIcon";
 
 const API_URL = "http://localhost:3000";
 const TASKS_URL = `${API_URL}/tasks`;
@@ -279,7 +280,7 @@ export default function NotificationBell() {
                 ref={bellRef}
                 onClick={toggleDropdown}
             >
-                <i className="fa-regular fa-bell" aria-hidden="true"></i>
+                <AppIcon name="fa-regular fa-bell" />
                 <span
                     className="layout-notification-count"
                     aria-live="polite"

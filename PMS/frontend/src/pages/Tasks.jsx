@@ -4,53 +4,11 @@ import TaskModal from "../components/tasks/TaskModal";
 import CompletedTasks from "../components/tasks/CompletedTasks";
 import TaskCalendar from "../components/tasks/TaskCalendar";
 import TaskTable from "../components/tasks/TaskTable";
+import { canUpdateTask } from "../components/tasks/taskUtils";
 import PMS from "../utils/pms";
+import axios from "axios";
 
-const INITIAL_TASK_STORE = {
-    projects: [
-        { id: "1", projectName: "Website Redesign" },
-        { id: "2", projectName: "Mobile App Launch" }
-    ],
-    tasks: [
-        {
-            id: 1,
-            taskName: "Finalize homepage wireframes",
-            description: "Review and approve the homepage layout.",
-            projectId: "1",
-            assignedTo: "Alex Morgan",
-            assignedToUserId: "member-1",
-            priority: "High",
-            deadline: "2026-12-02",
-            status: "In Progress"
-        },
-        {
-            id: 2,
-            taskName: "Prepare launch checklist",
-            description: "Collect the remaining release and QA items.",
-            projectId: "2",
-            assignedTo: "Jordan Lee",
-            assignedToUserId: "member-2",
-            priority: "Medium",
-            deadline: "2026-12-08",
-            status: "To Do"
-        },
-        {
-            id: 3,
-            taskName: "Approve brand guidelines",
-            description: "Confirm the final colors and typography.",
-            projectId: "1",
-            assignedTo: "Alex Morgan",
-            assignedToUserId: "member-1",
-            priority: "Low",
-            deadline: "2026-11-20",
-            status: "Completed"
-        }
-    ],
-    teamMembers: [
-        { id: 1, userId: "member-1", name: "Alex Morgan", projectIds: ["1"] },
-        { id: 2, userId: "member-2", name: "Jordan Lee", projectIds: ["2"] }
-    ]
-};
+const API_URL = "http://localhost:3000";
 
 const EMPTY_FORM = {
     taskName: "",
@@ -70,16 +28,10 @@ export default function Tasks() {
     const [user] = useState(() => PMS.getSignedInUser());
     const workspaceProjectId = PMS.projectIdFromUrl() || "";
     const manager = !user || PMS.isManager(user);
-    const [store, setStore] = useState(() => {
-        const projects = PMS.accessibleProjects(INITIAL_TASK_STORE.projects, user);
-        const allowedProjectIds = new Set(projects.map((project) => String(project.id)));
-        return {
-            projects,
-            tasks: INITIAL_TASK_STORE.tasks.filter((task) => allowedProjectIds.has(String(task.projectId))),
-            teamMembers: INITIAL_TASK_STORE.teamMembers.filter((member) =>
-                member.projectIds.some((id) => allowedProjectIds.has(String(id)))
-            )
-        };
+    const [store, setStore] = useState({
+        projects: [],
+        tasks: [],
+        teamMembers: []
     });
     const { projects, tasks, teamMembers } = store;
     const [searchValue, setSearchValue] = useState("");
@@ -87,6 +39,46 @@ export default function Tasks() {
     const [editTaskId, setEditTaskId] = useState(null);
     const [form, setForm] = useState(EMPTY_FORM);
     const [selectedAssignee, setSelectedAssignee] = useState("");
+
+    useEffect(() => {
+        let active = true;
+
+        async function loadTasks() {
+            try {
+                const [projectRecords, taskRecords, memberRecords] = await Promise.all([
+                    PMS.fetchCollection("projects"),
+                    PMS.fetchCollection("tasks"),
+                    PMS.fetchCollection("teamMembers")
+                ]);
+                if (!active) {
+                    return;
+                }
+
+                const projectsForUser = PMS.accessibleProjects(projectRecords, user);
+                const allowedProjectIds = new Set(projectsForUser.map((project) => String(project.id)));
+                setStore({
+                    projects: projectsForUser,
+                    tasks: taskRecords.filter((task) => allowedProjectIds.has(String(task.projectId))),
+                    teamMembers: memberRecords.filter((member) =>
+                        Array.isArray(member.projectIds) &&
+                        member.projectIds.some((id) => allowedProjectIds.has(String(id)))
+                    )
+                });
+            } catch (error) {
+                console.error("Unable to load tasks:", error);
+                if (active) {
+                    alert("Unable to load tasks. Make sure the backend is running.");
+                }
+            }
+        }
+
+        if (user) {
+            loadTasks();
+        }
+        return () => {
+            active = false;
+        };
+    }, [user]);
 
     const projectById = useMemo(
         () => new Map(projects.map((project) => [String(project.id), project])),
@@ -185,26 +177,30 @@ export default function Tasks() {
         alert("Task deleted successfully!");
     }
 
-    function updateTaskStatus(task, nextStatus) {
+    async function updateTaskStatus(task, nextStatus) {
         if (manager) {
             return;
         }
-        const assignedMember = teamMembers.find((member) =>
-            String(member.userId) === String(user?.id) &&
-            Array.isArray(member.projectIds) &&
-            member.projectIds.map(String).includes(String(task.projectId)) &&
-            member.name === task.assignedTo
-        );
-        const canUpdate = user && (
-            String(task.assignedToUserId || assignedMember?.userId || "") === String(user.id) ||
-            (!task.assignedToUserId && !assignedMember && task.assignedTo === user.name)
-        );
-        if (!canUpdate) {
-            return;
+        if (!canUpdateTask(task, user, teamMembers)) {
+            return false;
         }
-        updateTasks((items) => items.map((item) =>
-            String(item.id) === String(task.id) ? { ...item, status: nextStatus } : item
-        ));
+        try {
+            const response = await axios.patch(
+                `${API_URL}/tasks/${encodeURIComponent(task.id)}`,
+                { status: nextStatus }
+            );
+            const savedTask = response.data;
+            updateTasks((items) => items.map((item) =>
+                String(item.id) === String(task.id)
+                    ? { ...item, ...(savedTask && typeof savedTask === "object" ? savedTask : { status: nextStatus }) }
+                    : item
+            ));
+            return true;
+        } catch (error) {
+            console.error("Unable to update task status:", error);
+            alert("Unable to update task status. Please try again.");
+            return false;
+        }
     }
 
     function handleSubmit(event) {

@@ -28,7 +28,7 @@ export default function MembersSection({
             <EmptyState
                 icon="fa-triangle-exclamation"
                 title="Could not load team data"
-                text="Make sure JSON Server is running at localhost:3000 and that your db.json contains projects and teamMembers."
+                text="Make sure the backend is running and that projects and teamMembers are available."
             />
         );
     } else if (status === "ready" && !selectedProject && projects.length === 0) {

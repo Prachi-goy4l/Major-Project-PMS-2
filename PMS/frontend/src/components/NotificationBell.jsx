@@ -3,7 +3,7 @@ import NotificationDropdown from "./notification/NotificationDropdown";
 import axios from "axios";
 import AppIcon from "./AppIcon";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://worksphere-backend.onrender.com";
 const TASKS_URL = `${API_URL}/tasks`;
 const MEETINGS_URL = `${API_URL}/meetings`;
 const NOTIFICATIONS_URL = `${API_URL}/notifications`;

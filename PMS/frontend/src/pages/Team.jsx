@@ -10,9 +10,9 @@ import MembersSection from "../components/team/MembersSection";
 import { getMemberProjectName, getMembersForProject, getProjectName } from "../components/team/teamUtils";
 import axios from "axios";
 
-const PROJECTS_API = "http://localhost:3000/projects";
-const TEAM_MEMBERS_API = "http://localhost:3000/teamMembers";
-const USERS_API = "http://localhost:3000/users";
+const PROJECTS_API = "https://worksphere-backend.onrender.com/projects";
+const TEAM_MEMBERS_API = "https://worksphere-backend.onrender.com/teamMembers";
+const USERS_API = "https://worksphere-backend.onrender.com/users";
 const EMPTY_FORM = { name: "", email: "", department: "", projectName: "", role: "" };
 
 async function sendMember(url, method, data) {

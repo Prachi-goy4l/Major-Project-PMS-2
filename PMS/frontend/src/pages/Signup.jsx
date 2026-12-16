@@ -34,7 +34,7 @@ export default function Signup() {
         }
 
         try {
-            const response = await axios.get("http://localhost:3000/users");
+            const response = await axios.get("https://worksphere-backend.onrender.com/users");
             const users = response.data;
             const existingUser = users.find(function (user) {
                 return user.email.toLowerCase() === trimmedEmail.toLowerCase();
@@ -53,7 +53,7 @@ export default function Signup() {
                 projectIds: []
             };
 
-            await axios.post("http://localhost:3000/users", newUser);
+            await axios.post("https://worksphere-backend.onrender.com/users", newUser);
 
             alert("Account created successfully!");
             navigate("/login");

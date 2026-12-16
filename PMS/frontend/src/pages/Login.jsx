@@ -22,7 +22,7 @@ export default function Login() {
         const trimmedPassword = password.trim();
 
         try {
-            const response = await axios.get("http://localhost:3000/users");
+            const response = await axios.get("https://worksphere-backend.onrender.com/users");
             const users = response.data;
             if (!Array.isArray(users)) {
                 console.error("Invalid users response from backend:", users);

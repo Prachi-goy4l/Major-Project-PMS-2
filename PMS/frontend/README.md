@@ -1,5 +1,15 @@
 # React + Vite
 
+## Backend API configuration
+
+Set the backend URL in `.env`:
+
+```text
+VITE_API_URL=https://major-project-pms-2-backend.onrender.com
+```
+
+Restart the Vite development server after changing this value.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

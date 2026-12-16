@@ -8,7 +8,7 @@ import { canUpdateTask } from "../components/tasks/taskUtils";
 import PMS from "../utils/pms";
 import axios from "axios";
 
-const API_URL = "https://worksphere-backend.onrender.com";
+const API_URL = PMS.API_URL;
 
 const EMPTY_FORM = {
     taskName: "",

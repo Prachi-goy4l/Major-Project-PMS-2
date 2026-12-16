@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import NotificationDropdown from "./notification/NotificationDropdown";
+import PMS from "../utils/pms";
 import axios from "axios";
 import AppIcon from "./AppIcon";
 
-const API_URL = "https://worksphere-backend.onrender.com";
+const API_URL = PMS.API_URL;
 const TASKS_URL = `${API_URL}/tasks`;
 const MEETINGS_URL = `${API_URL}/meetings`;
 const NOTIFICATIONS_URL = `${API_URL}/notifications`;
